@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Polymarket Pulse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0e121a;
+            /* polymarket bg */
+            --bg-card: #1a1d2d;
+            --border-card: #2d3748;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent-blue: #2563eb;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --table-header: #2d3748;
+            --table-row-hover: rgba(255, 255, 255, 0.02);
+            --polymarket-nav: #181b29;
+            --polymarket-border: #2e3646;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 30px 0;
+            border-bottom: 1px solid var(--polymarket-border);
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-control {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .btn-control:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+
+        /* --- Top Stats --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 5px;
+        }
+
+        .stat-sub {
+            font-size: 0.85rem;
+            color: var(--accent-green);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--accent-green);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* --- Tab Nav --- */
+        .tabs {
+            display: flex;
+            gap: 30px;
+            border-bottom: 1px solid var(--border-card);
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 0;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--text-primary);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-blue);
+        }
+
+        /* --- Data Table --- */
+        .market-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .market-table th {
+            text-align: left;
+            padding: 12px 16px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .market-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-card);
+            vertical-align: middle;
+        }
+
+        .market-table tr:hover {
+            background-color: var(--table-row-hover);
+        }
+
+        .col-market {
+            width: 45%;
+        }
+
+        .col-price {
+            width: 10%;
+            text-align: right;
+        }
+
+        .col-spread {
+            width: 10%;
+            text-align: right;
+        }
+
+        .col-depth {
+            width: 15%;
+            text-align: right;
+        }
+
+        .col-vol {
+            width: 10%;
+            text-align: right;
+        }
+
+        .col-action {
+            width: 10%;
+            text-align: right;
+        }
+
+        .market-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Category Badges */
+        .cat-badge {
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+        }
+
+        .cat-pol {
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .cat-cry {
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .cat-trd {
+            color: #f472b6;
+            background: rgba(244, 114, 182, 0.1);
+        }
+
+        .cat-new {
+            color: #a3e635;
+            background: rgba(163, 230, 53, 0.1);
+        }
+
+        /* Lime */
+        .cat-end {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+        }
+
+        /* Red */
+
+        .badge-exp {
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.05);
+            margin-left: 8px;
+        }
+
+        .exp-soon {
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .exp-urgent {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+        }
+
+        /* Red */
+
+        .trade-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .trade-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .price-up {
+            color: var(--accent-green);
+        }
+
+        .price-down {
+            color: var(--accent-red);
+        }
+
+        /* --- Alerts Section (Graph Replacement) --- */
+        .alerts-mini-feed {
+            max-height: 600px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            padding-right: 10px;
+            /* Space for scrollbar */
+        }
+
+        .mini-alert {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+
+            .col-depth,
+            .col-vol {
+                display: none;
+            }
+
+            /* Hide complex cols on mobile */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+        <header>
+            <div class="brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="text-white">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Polymarket Pulse Monitor
+            </div>
+            <div class="controls">
+                <button class="btn-control" onclick="manualRefresh()">Refresh Now</button>
+
+                <div
+                    style="font-size:0.85rem; color:var(--text-secondary); margin-left:12px; font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums;">
+                    Next update: <span id="refresh-timer" style="font-weight:600; color:var(--accent-blue)">30</span>s
+                </div>
+
+                <div id="status-indicator"
+                    style="display:flex; align-items:center; gap:5px; font-size:0.8rem; color:var(--text-secondary); margin-left:15px;">
+                    <span class="pulse-dot"></span> <span id="conn-status">LIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <!-- Main 'Portfolio' Value Style -->
+            <div class="stat-card">
+                <div class="stat-label">Active Scanned Markets <span class="cat-badge" style="margin-left:auto">30
+                        TARGETS</span></div>
+                <div class="stat-value" id="market-count">0</div>
+                <div class="stat-sub" id="tokens-count">0 Outcomes Tracked</div>
+            </div>
+
+            <!-- 'Profit/Loss' Style -> Alerts Activity -->
+            <div class="stat-card">
+                <div class="stat-label">Recent Surge Activity (Last 50)</div>
+                <div class="alerts-mini-feed" id="mini-alerts">
+                    <!-- JS populated -->
+                    <div style="color:var(--text-secondary); padding:20px 0;">No surges detected recently.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="tabs">
+            <div class="tab active" onclick="setFilter('all', this)">All Markets</div>
+            <div class="tab" onclick="setFilter('Politics', this)">Politics</div>
+            <div class="tab" onclick="setFilter('Crypto', this)">Crypto</div>
+            <div class="tab" onclick="setFilter('Trending', this)">High Vol</div>
+            <div class="tab" onclick="setFilter('New', this)">New Listings</div>
+            <div class="tab" onclick="setFilter('Ending', this)">Ending Soon</div>
+            <div class="tab" onclick="setFilter('Tight', this)">Tight Spreads (&lt;1%)</div>
+        </div>
+
+        <!-- Table -->
+        <table class="market-table">
+            <thead>
+                <tr>
+                    <th class="col-market">Market</th>
+                    <th class="col-price">Price</th>
+                    <th class="col-trend" style="width:80px; text-align:right">Trend (1h)</th>
+                    <th class="col-spread">Spread</th>
+                    <th class="col-depth">Depth (Bid/Ask)</th>
+                    <th class="col-vol">24h Vol</th>
+                    <th class="col-action">Action</th>
+                </tr>
+            </thead>
+            <tbody id="market-rows">
+                <!-- JS populated -->
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+        let currentFilter = 'all';
+        let marketDataCache = [];
+        let timeLeft = 30;
+        const timerEl = document.getElementById('refresh-timer');
+
+        function formatMoney(amount) {
+            if (!amount) return "-";
+            return "$" + Number(amount).toLocaleString(undefined, {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+
+        function formatPrice(p) {
+            if (!p) return "-";
+            return (p).toFixed(3); // 0.552
+        }
+
+        function formatSpread(s) {
+            if (!s) return "-";
+            // Show as basis points if small, or cents
+            return (s * 100).toFixed(1) + "%";
+        }
+
+        function setFilter(filter, el) {
+            currentFilter = filter;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            renderTable();
+        }
+
+        function renderSparkline(points) {
+            if (!points || points.length < 2) return '<div style="width:60px; height:20px; opacity:0.1; background:#fff"></div>';
+
+            const width = 80;
+            const height = 24;
+            const min = Math.min(...points);
+            const max = Math.max(...points);
+            const range = max - min || 1; // avoid zero div
+
+            // Color logic: Green if last > first
+            const isUp = points[points.length - 1] >= points[0];
+            const color = isUp ? '#10b981' : '#ef4444';
+
+            const pathD = points.map((p, i) => {
+                const x = (i / (points.length - 1)) * width;
+                // Invert Y (SVG 0 is top)
+                const normalized = (p - min) / range;
+                const y = height - (normalized * height);
+                return `${i === 0 ? 'M' : 'L'} ${x},${y}`;
+            }).join(' ');
+
+            return `
+            <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" style="display:block">
+                <path d="${pathD}" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        `;
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('market-rows');
+            const filtered = marketDataCache.filter(m => {
+                if (currentFilter === 'all') return true;
+                if (currentFilter === 'Tight') return (m.spread_pct || 100) < 1.0;
+                return m.source_category === currentFilter;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:40px; color:var(--text-secondary)">No markets found in this category.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(m => {
+                const slug = m.event_slug || m.slug || "";
+                const url = slug ? `https://polymarket.com/event/${slug}` : "#";
+                const price = m.live_price || 0;
+                const spread = m.spread_pct || 0;
+                const vol = m.volume24hr || 0;
+                const points = m.sparkline || [];
+                const change1h = m.pct_change_1h || 0;
+
+                // Category Badge Logic
+                let badgeClass = 'cat-badge';
+                if (m.source_category === 'Politics') badgeClass += ' cat-pol';
+                if (m.source_category === 'Crypto') badgeClass += ' cat-cry';
+                if (m.source_category === 'Trending') badgeClass += ' cat-trd';
+                if (m.source_category === 'New') badgeClass += ' cat-new';
+                if (m.source_category === 'Ending') badgeClass += ' cat-end';
+
+                // Expiration Logic
+                let expBadge = '';
+                if (m.endDate) {
+                    const end = new Date(m.endDate);
+                    const now = new Date();
+                    const diffHrs = (end - now) / (1000 * 60 * 60);
+
+                    if (diffHrs > 0) {
+                        let expText = '';
+                        let expClass = 'badge-exp';
+
+                        if (diffHrs < 24) {
+                            expText = `Ends ${Math.ceil(diffHrs)}h`;
+                            expClass += ' exp-urgent';
+                        } else if (diffHrs < 24 * 7) {
+                            expText = `Ends ${Math.ceil(diffHrs / 24)}d`;
+                            expClass += ' exp-soon';
+                        } else {
+                            // Just year if far out
+                            expText = `Ends ${end.getFullYear()}`;
+                        }
+                        expBadge = `<span class="${expClass}">${expText}</span>`;
+                    }
+                }
+
+                // Depth
+                const bid = m.best_bid ? m.best_bid.toFixed(2) : '-';
+                const ask = m.best_ask ? m.best_ask.toFixed(2) : '-';
+
+                // Color for 1h change
+                const changeColor = change1h >= 0 ? '#10b981' : '#ef4444';
+                const changeSign = change1h >= 0 ? '+' : '';
+
+                return `
+                <tr>
+                    <td>
+                        <div class="market-cell">
+                             <span class="${badgeClass}">${m.source_category || 'UNK'}</span>
+                             ${expBadge}
+                             <span style="font-weight:500;">${m.question}</span>
+                        </div>
+                    </td>
+                    <td class="col-price" style="font-family:monospace; font-size:0.95rem; font-weight:600;">
+                        ${price.toFixed(3)}
+                    </td>
+                    <td class="col-trend">
+                        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:2px">
+                            ${renderSparkline(points)}
+                            <span style="font-size:0.75rem; color:${changeColor}; font-weight:500;">
+                                ${changeSign}${change1h.toFixed(1)}%
+                            </span>
+                        </div>
+                    </td>
+                    <td class="col-spread" style="color: ${spread > 5 ? '#ef4444' : '#94a3b8'}">
+                        ${formatSpread(m.spread)}
+                    </td>
+                    <td class="col-depth" style="font-family:monospace; color:var(--text-secondary);">
+                        ${bid} / ${ask}
+                    </td>
+                    <td class="col-vol">
+                        ${formatMoney(vol)}
+                    </td>
+                    <td class="col-action">
+                        <a href="${url}" target="_blank" class="trade-btn">Trade</a>
+                    </td>
+                </tr>
+            `;
+            }).join('');
+        }
+        async function update() {
+            try {
+                const res = await fetch('/api/state');
+                const data = await res.json();
+
+                // Update Stats
+                document.getElementById('market-count').innerText = data.markets_count || 0;
+                document.getElementById('tokens-count').innerText = (data.tokens_tracked || 0) + " Outcomes Tracked";
+
+                // Update Alerts Widget
+                const alerts = data.recent_alerts || [];
+                const miniAlerts = document.getElementById('mini-alerts');
+
+                // Helper for time ago
+                const timeAgo = (ts) => {
+                    const sec = Math.floor((new Date() - new Date(ts * 1000)) / 1000);
+                    if (sec < 60) return `${sec}s ago`;
+                    const min = Math.floor(sec / 60);
+                    if (min < 60) return `${min}m ago`;
+                    return `${Math.floor(min / 60)}h ago`;
+                };
+
+                if (alerts.length > 0) {
+                    miniAlerts.innerHTML = alerts.map(a => {
+                        // Badge color based on type
+                        let typeColor = '#94a3b8'; // gray
+                        if (a.type.includes('JUMP')) typeColor = '#f59e0b'; // amber
+                        if (a.type.includes('WHALE')) typeColor = '#8b5cf6'; // purple
+                        if (a.type.includes('LIQUIDITY')) typeColor = '#3b82f6'; // blue
+
+                        return `
+                    <div class="mini-alert" style="flex-direction:column; gap:6px; border-bottom:1px solid #2d3748; padding:12px 0;">
+                       <div style="display:flex; justify-content:space-between; align-items:center;">
+                           <span style="background:${typeColor}; color:#000; font-size:0.65rem; padding:2px 6px; border-radius:4px; font-weight:700;">${a.type}</span>
+                           <span style="color:var(--text-secondary); font-size:0.7rem;">${timeAgo(a.timestamp)}</span>
+                       </div>
+                       
+                       <div>
+                           <div style="font-weight:600; color:#fff; font-size:0.9rem">${a.outcome_name || 'Outcome'}</div>
+                           <div style="color:var(--text-secondary); font-size:0.8rem; margin-top:2px;">${a.title}</div>
+                       </div>
+                       
+                       <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:6px; border-radius:4px;">
+                            <span style="font-family:monospace; color:var(--text-secondary); font-size:0.8rem;">
+                                ${a.start_price.toFixed(2)} ➜ ${a.end_price.toFixed(2)}
+                            </span>
+                            <span class="${a.delta >= 0 ? 'price-up' : 'price-down'}" style="font-weight:700; font-family:monospace; font-size:0.9rem;">
+                                ${a.delta >= 0 ? '+' : ''}${a.delta.toFixed(2)}
+                            </span>
+                       </div>
+                       ${a.message ? `<div style="font-size:0.75rem; color:var(--text-secondary); font-style:italic;">${a.message}</div>` : ''}
+                    </div>
+                `}).join('');
+                }
+
+                // Update Table
+                marketDataCache = data.scanned_markets || [];
+                renderTable();
+
+                // Status
+                document.getElementById('conn-status').innerText = "LIVE";
+                document.getElementById('conn-status').style.color = "#10b981";
+
+            } catch (e) {
+                console.error(e);
+                document.getElementById('conn-status').innerText = "DISCONNECTED";
+                document.getElementById('conn-status').style.color = "#ef4444";
+            }
+        }
+
+        // Timer Logic
+        // Live Refresh Logic
+        function startLiveUpdate() {
+            // Update immediately
+            update();
+
+            // Poll every 2 seconds
+            setInterval(update, 2000);
+
+            // Visual indicator
+            const timerEl = document.getElementById('refresh-timer');
+            if (timerEl) {
+                timerEl.innerHTML = '<span class="pulse-dot" style="background:var(--accent-blue); width:6px; height:6px;"></span> Streaming';
+                timerEl.parentElement.style.color = 'var(--accent-blue)';
+            }
+        }
+
+        // Manual refresh
+        function manualRefresh() {
+            update();
+            timeLeft = 30;
+            if (timerEl) timerEl.innerText = 30;
+        }
+
+        // Init
+        startLiveUpdate();
+    </script>
+</body>
+
+</html>
